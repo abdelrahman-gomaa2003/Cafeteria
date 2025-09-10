@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}📦 Order Tracking{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2 class="mb-4 text-center">📦 My Orders Tracking</h2>
+
+    {% if orders %}
+        <div class="row">
+            {% for order in orders %}
+                <div class="col-md-6 mb-4">
+                    <div class="card shadow border-0">
+                        <div class="card-body">
+                            <h5 class="card-title">Order #{{ order.id }}</h5>
+                            <p class="card-text text-muted">
+                                <strong>Status:</strong> {{ order.status|title }} <br>
+                                <strong>Date:</strong> {{ order.created_at|date:"M d, Y H:i" }}
+                            </p>
+
+                            <!-- Progress Bar -->
+                            {% if order.status == "Pending" %}
+                                <div class="progress">
+                                    <div class="progress-bar bg-danger" style="width:25%">Pending</div>
+                                </div>
+                            {% elif order.status == "Preparing" %}
+                                <div class="progress">
+                                    <div class="progress-bar bg-warning" style="width:50%">Preparing</div>
+                                </div>
+                            {% elif order.status == "Ready" %}
+                                <div class="progress">
+                                    <div class="progress-bar bg-info" style="width:75%">Ready</div>
+                                </div>
+                            {% elif order.status == "Delivered" %}
+                                <div class="progress">
+                                    <div class="progress-bar bg-success" style="width:100%">Delivered</div>
+                                </div>
+                            {% endif %}
+
+                            <!-- Items -->
+                            <ul class="list-group list-group-flush mt-3">
+                                {% for item in order.items.all %}
+                                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                                        {{ item.menu_item.name }}
+                                        <span class="badge bg-secondary">{{ item.quantity }}</span>
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="alert alert-info text-center">
+            😅 You don't have any orders yet.
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

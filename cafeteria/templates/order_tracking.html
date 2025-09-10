@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-4">Order Tracking</h2>
+
+    <div class="card shadow p-4">
+        <h5>Order ID: {{ order.id }}</h5>
+        <p><strong>Status:</strong> {{ order.get_status_display }}</p>
+
+        <!-- Progress Bar -->
+        <div class="progress" style="height: 30px;">
+            <div class="progress-bar 
+                {% if order.status == 'pending' %} bg-warning 
+                {% elif order.status == 'preparing' %} bg-info 
+                {% elif order.status == 'ready' %} bg-primary 
+                {% elif order.status == 'delivered' %} bg-success 
+                {% endif %}" 
+                role="progressbar"
+                
+                aria-valuenow="{{ progress }}" aria-valuemin="0" aria-valuemax="100">
+                {{ order.get_status_display }}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

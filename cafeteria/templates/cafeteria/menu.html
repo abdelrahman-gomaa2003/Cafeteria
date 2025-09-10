@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Our Menu{% endblock %}
+
+{% block content %}
+<style>
+    .menu-img {
+        width: 200px;
+        height: 200px;
+        object-fit: cover; 
+        border-radius: 50%; 
+        margin: 15px auto; 
+        display: block;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        transition: transform 0.3s ease-in-out;
+    }
+
+    .menu-img:hover {
+        transform: scale(1.05);
+    }
+
+    .card-body {
+        text-align: center;
+    }
+
+    .filter-form {
+        max-width: 700px;
+        margin: 0 auto 30px;
+        display: flex;
+        gap: 10px;
+    }
+
+    .filter-form input, .filter-form select {
+        flex: 1;
+    }
+
+    .messages {
+        max-width: 700px;
+        margin: 0 auto 20px;
+    }
+</style>
+
+<h1 class="text-center mb-4">🍴 Our Delicious Menu</h1>
+
+<!-- 💬 عرض رسائل Django -->
+<div class="messages">
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert {% if message.tags %}alert-{{ message.tags }}{% else %}alert-info{% endif %}" role="alert">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+</div>
+
+<!-- 🔍 Search & Filter -->
+<form method="get" class="filter-form">
+    <input type="text" name="q" class="form-control" placeholder="Search menu..." value="{{ query }}">
+    <select name="category" class="form-select">
+        <option value="">All Categories</option>
+        {% for cat in categories %}
+            <option value="{{ cat.id }}" {% if selected_category == cat.id|stringformat:"s" %}selected{% endif %}>
+                {{ cat.name }}
+            </option>
+        {% endfor %}
+    </select>
+    <button type="submit" class="btn btn-success">Filter</button>
+</form>
+
+<div class="row">
+    {% if items %}
+        {% for item in items %}
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-lg border-0 rounded-3 h-100 p-3">
+                <!-- 🖼️ الصورة clickable -->
+                <a href="{% url 'menu_item_detail' item.id %}">
+                    {% if item.image %}
+                        <img src="{{ item.image.url }}" class="menu-img" alt="{{ item.name }}">
+                    {% else %}
+                        <img src="{% static 'default.jpg' %}" class="menu-img" alt="{{ item.name }}">
+                    {% endif %}
+                </a>
+
+                <div class="card-body d-flex flex-column">
+                    <!-- 📝 الاسم clickable -->
+                    <h5 class="card-title">
+                        <a href="{% url 'menu_item_detail' item.id %}" class="text-decoration-none text-dark">
+                            {{ item.name }}
+                        </a>
+                    </h5>
+                    <p class="card-text text-muted">{{ item.description|truncatewords:15 }}</p>
+                    <p class="fw-bold text-success mb-3">{{ item.price }} EGP</p>
+                    <a href="{% url 'add_to_order' item.id %}" class="btn btn-primary mt-auto">Add to Order</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p class="text-center text-muted">⚠️ No items found</p>
+    {% endif %}
+</div>
+
+<div class="text-center mt-4">
+    <a href="{% url 'cart_view' %}" class="btn btn-outline-success btn-lg">🛒 Go to Cart</a>
+</div>
+{% endblock %}

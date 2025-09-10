@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block title %}Checkout{% endblock %}
+
+{% block content %}
+<h1 class="text-center mb-5">💳 Checkout</h1>
+<div class="container">
+    <div class="alert alert-success text-center">
+        ✅ Your order has been placed successfully!  
+        Thank you for choosing our cafeteria. 🍽️
+    </div>
+    <a href="{% url 'menu_list' %}" class="btn btn-primary">Back to Menu</a>
+</div>
+{% endblock %}

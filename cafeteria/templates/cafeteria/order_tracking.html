@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block title %}Track Order #{{ order.id }}{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+
+            <div class="card shadow-lg p-4">
+                <h2 class="mb-3">🕒 Track Your Order</h2>
+                <p class="lead">
+                    Order ID: <strong>#{{ order.id }}</strong><br>
+                    Customer: <strong>{{ order.customer_name }}</strong>
+                </p>
+                <p>Status: <span class="fw-bold text-primary">{{ order.get_status_display }}</span></p>
+
+                <!-- Progress Bar -->
+                <div class="progress mb-3" style="height: 30px;">
+                    <div class="progress-bar" role="progressbar"
+     style="{% width_style progress %}"
+     aria-valuenow="{{ progress }}" aria-valuemin="0" aria-valuemax="100">
+    {{ order.get_status_display }}
+</div>
+
+                </div>
+
+                <!-- Order Items -->
+                <h5 class="mt-4">Items in this Order:</h5>
+                <ul class="list-group mb-3">
+                    {% for item in order.items.all %}
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            {{ item.menu_item.name }}
+                            <span class="badge bg-primary rounded-pill">{{ item.quantity }}</span>
+                        </li>
+                    {% empty %}
+                        <li class="list-group-item">No items found in this order.</li>
+                    {% endfor %}
+                </ul>
+
+                <!-- Buttons -->
+                <div class="d-flex gap-2">
+                    <a href="{% url 'menu_list' %}" class="btn btn-outline-primary">🍔 Back to Menu</a>
+                    <a href="{% url 'cart_view' %}" class="btn btn-success">🛒 Go to Cart</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}
